@@ -3,6 +3,8 @@
 require "rails_helper"
 
 RSpec.describe RangeController, type: :controller do
+  include ActiveSupport::Testing::TimeHelpers
+
   fixtures :players
 
   render_views
@@ -41,7 +43,7 @@ RSpec.describe RangeController, type: :controller do
     end
 
     it "fills up to the end of the current month if more than one week is left" do
-      Timecop.travel Date.new(2022, 10, 16) do
+      travel_to Date.new(2022, 10, 16) do
         startdate = Time.zone.today + 1
         enddate = startdate.end_of_month
 
@@ -60,7 +62,7 @@ RSpec.describe RangeController, type: :controller do
     end
 
     it "fills up to the end of next month if current month is already filled" do
-      Timecop.travel Date.new(2022, 10, 16) do
+      travel_to Date.new(2022, 10, 16) do
         Playdate.make_new_range(1, PlaydatesController::DAY_SATURDAY)
 
         startdate = Time.zone.today + 1
@@ -81,7 +83,7 @@ RSpec.describe RangeController, type: :controller do
     end
 
     it "fills up to the end of next month if less than one week is left" do
-      Timecop.travel Date.new(2022, 10, 25) do
+      travel_to Date.new(2022, 10, 25) do
         startdate = Time.zone.today + 1
         enddate = startdate.next_month.end_of_month
 
